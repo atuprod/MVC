@@ -23,7 +23,7 @@ public class PledgeController {
     public String createPledge(int userId, int projectId, int amount, Integer rewardId){
         Project project = projects.find(projectId);
         if (project == null) return "Project not found";
-        // rule: deadline in the future
+
         if (!project.deadline.isAfter(LocalDate.now())){
             record(userId, projectId, amount, rewardId, false);
             return "Project closed";
@@ -44,15 +44,12 @@ public class PledgeController {
                 return "Reward quota exhausted";
             }
         }
-        // OK → accept
         record(userId, projectId, amount, rewardId, true);
-        // update project amount
         List<Project> allP = projects.findAll();
         for (Project p : allP){
             if (p.id==projectId){ p.currentAmount += amount; break; }
         }
         projects.saveAll(allP);
-        // decrement quota
         if (rt != null){
             var list = rewards.findAll();
             for (var r : list){

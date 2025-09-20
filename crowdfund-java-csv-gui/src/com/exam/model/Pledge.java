@@ -8,6 +8,6 @@ public class Pledge {
     public int projectId;
     public LocalDateTime createdAt;
     public int amount;
-    public Integer rewardId; // nullable
+    public Integer rewardId;
     public boolean accepted;
 }

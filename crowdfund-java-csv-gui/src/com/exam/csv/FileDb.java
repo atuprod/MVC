@@ -50,7 +50,6 @@ public class FileDb {
         }
     }
 
-    // minimal CSV (no quotes inside values for simplicity)
     private static String[] parseCsvLine(String line){
         List<String> out = new ArrayList<>();
         StringBuilder sb = new StringBuilder();
@@ -70,7 +69,6 @@ public class FileDb {
         for (int i = 0; i < cols.length; i++) {
             String v = cols[i] == null ? "" : cols[i];
             if (v.contains(",") || v.contains("\"")) {
-                // escape double quote ( " → "" )
                 v = "\"" + v.replace("\"", "\"\"") + "\"";
             }
             if (i > 0) sb.append(',');

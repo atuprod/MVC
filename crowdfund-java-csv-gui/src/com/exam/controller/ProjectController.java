@@ -31,7 +31,7 @@ public class ProjectController {
         } else if ("top".equalsIgnoreCase(sortKey)){
             cmp = Comparator.comparingInt((Project p) -> p.currentAmount).reversed();
         } else {
-            // new (by id desc as simple proxy)
+            
             cmp = Comparator.comparingInt((Project p)->p.id).reversed();
         }
         list.sort(cmp);

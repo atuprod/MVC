@@ -10,7 +10,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.List;
 
-public class ProjectDetailView extends JDialog {   // ใช้ JDialog เพื่อให้มี owner ได้
+public class ProjectDetailView extends JDialog {
     private final ProjectController projects;
     private final PledgeController pledges;
     private final User user;
@@ -21,9 +21,8 @@ public class ProjectDetailView extends JDialog {   // ใช้ JDialog เพ�
     private JTextField tfAmount;
     private JTextArea notes;
 
-    // ✅ constructor ใหม่ ที่รับ ProjectListView owner
     public ProjectDetailView(ProjectListView owner, ProjectController projects, PledgeController pledges, User user, int projectId){
-        super(owner, "Project Detail", true); // modal dialog
+        super(owner, "Project Detail", true);
         this.projects = projects;
         this.pledges = pledges;
         this.user = user;
@@ -73,7 +72,7 @@ public class ProjectDetailView extends JDialog {   // ใช้ JDialog เพ�
             String result = pledges.createPledge(user.id, projectId, amount, rewardId);
             JOptionPane.showMessageDialog(this, result);
 
-            // ปิดหน้าต่างและรีโหลด ProjectListView
+
             if (getOwner() instanceof ProjectListView plv) {
                 plv.reloadProjects();
             }

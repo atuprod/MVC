@@ -3,12 +3,12 @@ package com.exam.model;
 import java.time.LocalDate;
 
 public class Project {
-    public int id;                 // 8 digits, first not zero
+    public int id;                
     public String name;
     public String category;
-    public int goalAmount;         // > 0
-    public LocalDate deadline;     // must be in future
-    public int currentAmount;      // starts from 0
+    public int goalAmount;       
+    public LocalDate deadline;     
+    public int currentAmount;     
 
     public int progressPercent(){
         if (goalAmount <= 0) return 0;
